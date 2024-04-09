@@ -1,4 +1,4 @@
-****--Readme--****
+
 This code can be run in two ways:
 1. Using python file and conda environment
 2. Using python notebook in Google colab or Jupyter
