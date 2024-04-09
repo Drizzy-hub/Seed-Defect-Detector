@@ -13,5 +13,5 @@ This code can be run in two ways:
    - Verify the results
 -------------------------------------------------------------------
 ****2. Using Python notebook:****
-   - Open the python notebook in Google colab or Jupyter.
+   - Open the python notebook - Seed_Classification_and_Detection_using_YOLOv8.ipynb in Google colab or Jupyter.
    - Run the python notebook and verify the results
