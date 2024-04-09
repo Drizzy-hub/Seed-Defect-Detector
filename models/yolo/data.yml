@@ -1,0 +1,7 @@
+train: C:\Users\pavanpk\Desktop\Final_Report\main\Dataset\Dataset\Images\train\
+val: C:\Users\pavanpk\Desktop\Final_Report\main\Dataset\Dataset\Images\val\
+test: C:\Users\pavanpk\Desktop\Final_Report\main\Dataset\Dataset\Images\test\
+
+nc: 4  # Number of classes (types of seeds)
+names: ['Soybean', 'Paddy', 'Peas', Wheat]  # Class names
+

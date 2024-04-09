@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 4
+names: ['Paddy', 'Peas', 'Soybean', 'Wheat']
+
+roboflow:
+  workspace: final-report
+  project: seeds_detection
+  version: 6
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/final-report/seeds_detection/dataset/6
