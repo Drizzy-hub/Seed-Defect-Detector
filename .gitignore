@@ -1,0 +1,37 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Claude Code harness state
+.claude/
+
+# Windows accidental redirect file
+nul
+
+# Visual Studio / .NET MAUI build output
+mobile_app/bin/
+mobile_app/obj/
+**/bin/Debug/
+**/bin/Release/
+**/obj/
+.vs/
+*.user
+
+# Wheat defect system: derived data is regenerable from data/raw/ via process_data.py
+wheat_defect_system/data/
+wheat_defect_system/training_logs/
+wheat_defect_system/results/
+wheat_defect_system/mislabeled_review/
+wheat_defect_system/*.zip
+
+# Report document (excluded from repo per project owner)
+wheat_defect_system/Wheat_Defect_Detection_Final*.docx
+
+# OS
+.DS_Store
+Thumbs.db

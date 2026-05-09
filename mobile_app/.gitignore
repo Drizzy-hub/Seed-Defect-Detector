@@ -1,0 +1,6 @@
+# .NET build outputs
+bin/
+obj/
+
+# ONNX models are bundled so reviewers can build the app without retraining.
+# They can be regenerated via wheat_defect_system/scripts/export_onnx.py.

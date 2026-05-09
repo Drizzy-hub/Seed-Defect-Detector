@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SeedCounter.MainPage"
+             Title="Wheat Seed Counter"
+             BackgroundColor="#1A1A2E">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+
+        <!-- ── Header ─────────────────────────────────────────────────── -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4" Margin="0,8,0,16">
+            <Label Text="Wheat Seed Defect Counter"
+                   FontSize="22" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" />
+            <Label Text="Take or pick a photo to analyse seeds"
+                   FontSize="13" TextColor="#AAAACC"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- ── Image area ──────────────────────────────────────────────── -->
+        <Border Grid.Row="1"
+                BackgroundColor="#16213E"
+                Stroke="#2A2A5A" StrokeThickness="1"
+                StrokeShape="RoundRectangle 12">
+            <Grid>
+                <!-- Placeholder when no image is loaded -->
+                <VerticalStackLayout x:Name="PlaceholderLayout"
+                                     VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Spacing="12">
+                    <Label Text="📷" FontSize="64"
+                           HorizontalOptions="Center" />
+                    <Label Text="No image loaded"
+                           TextColor="#666688" FontSize="16"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Analysed image -->
+                <Image x:Name="ResultImage"
+                       Aspect="AspectFit"
+                       IsVisible="False"
+                       HorizontalOptions="Fill"
+                       VerticalOptions="Fill" />
+
+                <!-- Loading overlay -->
+                <Grid x:Name="LoadingOverlay"
+                      IsVisible="False"
+                      BackgroundColor="#99000000">
+                    <VerticalStackLayout VerticalOptions="Center"
+                                        HorizontalOptions="Center"
+                                        Spacing="16">
+                        <ActivityIndicator IsRunning="True"
+                                           Color="White"
+                                           WidthRequest="48"
+                                           HeightRequest="48" />
+                        <Label Text="Analysing seeds…"
+                               TextColor="White" FontSize="16"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Camera guidance overlay (shown on first launch) -->
+                <Grid x:Name="GuidanceOverlay"
+                      IsVisible="True"
+                      BackgroundColor="#CC1A1A2E">
+                    <Border BackgroundColor="#16213E"
+                            Stroke="#0F3460" StrokeThickness="2"
+                            StrokeShape="RoundRectangle 14"
+                            Margin="24"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Fill"
+                            Padding="20">
+                        <VerticalStackLayout Spacing="16">
+
+                            <Label Text="Tips for best results"
+                                   FontSize="17" FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center" />
+
+                            <VerticalStackLayout Spacing="12">
+                                <HorizontalStackLayout Spacing="12">
+                                    <Label Text="📏" FontSize="22" VerticalOptions="Center" />
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="Hold 30–40 cm above seeds"
+                                               TextColor="White" FontSize="13" FontAttributes="Bold" />
+                                        <Label Text="Roughly one arm's length away"
+                                               TextColor="#AAAACC" FontSize="11" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Spacing="12">
+                                    <Label Text="💡" FontSize="22" VerticalOptions="Center" />
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="Use even, natural lighting"
+                                               TextColor="White" FontSize="13" FontAttributes="Bold" />
+                                        <Label Text="Avoid direct flash or harsh shadows"
+                                               TextColor="#AAAACC" FontSize="11" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Spacing="12">
+                                    <Label Text="🌾" FontSize="22" VerticalOptions="Center" />
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="Fill the frame with seeds"
+                                               TextColor="White" FontSize="13" FontAttributes="Bold" />
+                                        <Label Text="Spread seeds flat on a plain surface"
+                                               TextColor="#AAAACC" FontSize="11" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                            <Button Text="Got it"
+                                    x:Name="GuidanceDismissBtn"
+                                    Clicked="OnGuidanceDismissed"
+                                    BackgroundColor="#0F3460"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    HeightRequest="44"
+                                    HorizontalOptions="Fill" />
+
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- ── Results + Buttons ───────────────────────────────────────── -->
+        <VerticalStackLayout Grid.Row="2" Spacing="12" Margin="0,16,0,8">
+
+            <!-- Counts row (hidden until analysis runs) -->
+            <Grid x:Name="ResultsPanel"
+                  IsVisible="False"
+                  ColumnDefinitions="*,*,*"
+                  ColumnSpacing="8">
+
+                <Border Grid.Column="0" BackgroundColor="#0F3460"
+                        StrokeShape="RoundRectangle 10" Padding="8">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="TOTAL" TextColor="#AAAACC" FontSize="11" HorizontalOptions="Center" />
+                        <Label x:Name="TotalLabel" Text="0"
+                               TextColor="White" FontSize="28" FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                        <Label Text="seeds" TextColor="#AAAACC" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" BackgroundColor="#0A3D1A"
+                        StrokeShape="RoundRectangle 10" Padding="8">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="WHOLE" TextColor="#88DDAA" FontSize="11" HorizontalOptions="Center" />
+                        <Label x:Name="WholeLabel" Text="0"
+                               TextColor="#00CC44" FontSize="28" FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                        <Label Text="healthy" TextColor="#88DDAA" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2" BackgroundColor="#3D0A0A"
+                        StrokeShape="RoundRectangle 10" Padding="8">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="BROKEN" TextColor="#DDAAAA" FontSize="11" HorizontalOptions="Center" />
+                        <Label x:Name="BrokenLabel" Text="0"
+                               TextColor="#EE3333" FontSize="28" FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                        <Label Text="defective" TextColor="#DDAAAA" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Action buttons -->
+            <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        x:Name="CameraBtn"
+                        Text="📷  Camera"
+                        Clicked="OnCameraClicked"
+                        BackgroundColor="#0F3460"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="52" />
+
+                <Button Grid.Column="1"
+                        x:Name="GalleryBtn"
+                        Text="🖼  Gallery"
+                        Clicked="OnGalleryClicked"
+                        BackgroundColor="#0F3460"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="52" />
+
+                <Button Grid.Column="2"
+                        x:Name="SaveTrainingBtn"
+                        Text="💾"
+                        Clicked="OnSaveForTrainingClicked"
+                        BackgroundColor="#1A3A1A"
+                        TextColor="#88DDAA"
+                        CornerRadius="10"
+                        WidthRequest="52"
+                        HeightRequest="52"
+                        IsVisible="False" />
+            </Grid>
+
+            <!-- Status message -->
+            <Label x:Name="StatusLabel"
+                   Text="Models loading…"
+                   TextColor="#AAAACC"
+                   FontSize="12"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
